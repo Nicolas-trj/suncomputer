@@ -71,7 +71,7 @@
 
   const measure = () => {
     const w = stage.clientWidth || 1;
-    unit = w / 7.5;                                  // 1 unidad de escena en px
+    unit = w / 5.8;                                   // 1 unidad de escena en px (equipos bien separados)
     ratio = clamp(1440 / (show.closest('section')?.clientWidth || 1440), 1, 2.4);
     stage.style.perspective = (29 * unit) + 'px';    // cámara en z = 29
   };
@@ -111,11 +111,11 @@
       const tx = canX * unit * zoom;
       const ty = -y * unit * 0.45 * zoom;
       const tz = z * unit * zoom;
-      const sc = 1.2 * zoom;
+      const sc = 1.2 * zoom * (0.62 + 0.38 * influence);   // los de atrás, más pequeños
       it.el.style.transform =
         `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) ` +
         `rotateX(${pitch.toFixed(4)}rad) rotateY(${yaw.toFixed(4)}rad) rotateZ(${roll.toFixed(4)}rad) scale(${sc.toFixed(3)})`;
-      it.el.style.opacity = Math.abs(canX) > 9 ? '0' : String((0.35 + 0.65 * influence).toFixed(3));
+      it.el.style.opacity = Math.abs(canX) > 9 ? '0' : String((0.3 + 0.7 * influence).toFixed(3));
       it.el.style.zIndex = String(100 - Math.round(Math.abs(x) * 10));
     }
     announce();
